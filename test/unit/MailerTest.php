@@ -82,8 +82,12 @@ final class MailerTest extends TestCase
 
         $mailer = new Mailer($adapter);
 
-        $first  = new Message(to: [['alice@example.com', '']]);
-        $second = new Message(to: [['bob@example.com', '']]);
+        $first = new Message(
+            to: [['alice@example.com', '']],
+        );
+        $second = new Message(
+            to: [['bob@example.com', '']],
+        );
 
         $this->assertTrue($mailer->send($first));
         $this->assertTrue($mailer->send($second));
