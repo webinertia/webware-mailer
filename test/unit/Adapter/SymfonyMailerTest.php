@@ -71,7 +71,12 @@ final class SymfonyMailerTest extends TestCase
     #[Test]
     public function anEmptyFromIsNotApplied(): void
     {
-        $this->assertSame([], $this->built(new Message(body: 'body'))->getFrom());
+        $this->assertSame(
+            [],
+            $this->built(new Message(
+                body: 'body',
+            ))->getFrom(),
+        );
     }
 
     /**
@@ -142,7 +147,9 @@ final class SymfonyMailerTest extends TestCase
     #[Test]
     public function aPlainMessageBecomesAPlainTextPart(): void
     {
-        $email = $this->built(new Message(body: 'plain body'));
+        $email = $this->built(new Message(
+            body: 'plain body',
+        ));
 
         $body = $email->getBody();
 
@@ -184,7 +191,9 @@ final class SymfonyMailerTest extends TestCase
         $this->assertSame('file.txt', $attachments[1]->getFilename());
         $this->assertSame('content', $attachments[1]->getBody());
 
-        unlink(filename: $path);
+        unlink(
+            filename: $path,
+        );
     }
 
     /**
@@ -260,7 +269,9 @@ final class SymfonyMailerTest extends TestCase
     #[Test]
     public function theCharsetFallsBackToUtf8(): void
     {
-        $default = $this->built(new Message(body: 'body'))->getBody();
+        $default = $this->built(new Message(
+            body: 'body',
+        ))->getBody();
 
         $this->assertInstanceOf(TextPart::class, $default);
         $this->assertSame('utf-8', $this->contentTypeParameter($default));

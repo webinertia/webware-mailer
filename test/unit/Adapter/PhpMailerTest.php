@@ -95,7 +95,9 @@ final class PhpMailerTest extends TestCase
 
         $raw = $this->transport(
             PhpMailer::fromConfig(),
-            new Message(attachments: [['raw content', 'raw.txt', 'text/plain', true]]),
+            new Message(
+                attachments: [['raw content', 'raw.txt', 'text/plain', true]],
+            ),
         );
 
         $this->assertCount(1, $raw->getAttachments());
@@ -103,10 +105,12 @@ final class PhpMailerTest extends TestCase
         // A raw attachment must not stop the ones that follow it from being applied.
         $both = $this->transport(
             PhpMailer::fromConfig(),
-            new Message(attachments: [
-                ['raw content', 'raw.txt',  'text/plain', true],
-                [$path,         'file.txt', 'text/plain', false],
-            ]),
+            new Message(
+                attachments: [
+                    ['raw content', 'raw.txt',  'text/plain', true],
+                    [$path,         'file.txt', 'text/plain', false],
+                ],
+            ),
         );
 
         $this->assertSame(
@@ -114,7 +118,9 @@ final class PhpMailerTest extends TestCase
             array_column($both->getAttachments(), 1),
         );
 
-        unlink(filename: $path);
+        unlink(
+            filename: $path,
+        );
     }
 
     /**
@@ -197,7 +203,9 @@ final class PhpMailerTest extends TestCase
 
         $this->assertSame([['alice@example.com', '']], $this->transport($adapter)->getToAddresses());
 
-        $this->attemptSend($adapter, new Message(to: [['bob@example.com', '']]));
+        $this->attemptSend($adapter, new Message(
+            to: [['bob@example.com', '']],
+        ));
 
         $transport = $this->transport($adapter);
 

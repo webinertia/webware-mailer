@@ -248,7 +248,9 @@ final class MessageTest extends TestCase
         $this->assertSame([], $message->attachments);
         $this->assertSame([[$path, 'file.txt', 'text/plain', false]], $next->attachments);
 
-        unlink(filename: $path);
+        unlink(
+            filename: $path,
+        );
     }
 
     /**
